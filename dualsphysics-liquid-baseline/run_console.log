@@ -1,0 +1,216 @@
+﻿[run] GenCase (particles + mDBC normals)...
+> GenCase_win64.exe D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour\fishtank_pour_Def D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour\out\fishtank_pour -save:all
+[run] DualSPHysics GPU...
+> DualSPHysics5.4_win64.exe -gpu D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour\out\fishtank_pour D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour\out -dirdataout data -svres
+[run] Solver wall clock: 869 s
+[run] Exporting particles and free surface (PartVTK, IsoSurface)...
+> PartVTK_win64.exe -dirdata D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour\out\data -savevtk D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour\out\vtk_raw\Fluid -onlytype:-all,+fluid -vars:+vel,+rhop,+press
+> IsoSurface_win64.exe -dirdata D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour\out\data -saveiso D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour\out\vtk_raw\Surface -onlytype:-all,+fluid -vars:+vel
+[run] Converting to OpenFOAM coordinates for ParaView + computing metrics...
+> python.exe D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\scripts\postprocess.py --case-dir D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour --results-dir D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\results
+part    0  t= 0.000s  tilt=  0.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.00 m/s  Co=0.0000
+part    1  t= 0.010s  tilt=  0.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.04 m/s  Co=0.0007
+part    2  t= 0.020s  tilt=  0.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.07 m/s  Co=0.0012
+part    3  t= 0.030s  tilt=  0.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.09 m/s  Co=0.0015
+part    4  t= 0.040s  tilt=  0.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.08 m/s  Co=0.0014
+part    5  t= 0.050s  tilt=  0.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.07 m/s  Co=0.0012
+part    6  t= 0.060s  tilt=  0.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.05 m/s  Co=0.0008
+part    7  t= 0.070s  tilt=  0.1deg  water in domain=100.00%  in tank=100.00%  vmax= 0.04 m/s  Co=0.0006
+part    8  t= 0.080s  tilt=  0.1deg  water in domain=100.00%  in tank=100.00%  vmax= 0.05 m/s  Co=0.0009
+part    9  t= 0.090s  tilt=  0.2deg  water in domain=100.00%  in tank=100.00%  vmax= 0.08 m/s  Co=0.0013
+part   10  t= 0.100s  tilt=  0.3deg  water in domain=100.00%  in tank=100.00%  vmax= 0.09 m/s  Co=0.0015
+part   11  t= 0.110s  tilt=  0.4deg  water in domain=100.00%  in tank=100.00%  vmax= 0.10 m/s  Co=0.0018
+part   12  t= 0.120s  tilt=  0.6deg  water in domain=100.00%  in tank=100.00%  vmax= 0.11 m/s  Co=0.0019
+part   13  t= 0.130s  tilt=  0.7deg  water in domain=100.00%  in tank=100.00%  vmax= 0.12 m/s  Co=0.0020
+part   14  t= 0.140s  tilt=  0.9deg  water in domain=100.00%  in tank=100.00%  vmax= 0.13 m/s  Co=0.0023
+part   15  t= 0.150s  tilt=  1.1deg  water in domain=100.00%  in tank=100.00%  vmax= 0.13 m/s  Co=0.0023
+part   16  t= 0.160s  tilt=  1.4deg  water in domain=100.00%  in tank=100.00%  vmax= 0.15 m/s  Co=0.0026
+part   17  t= 0.170s  tilt=  1.7deg  water in domain=100.00%  in tank=100.00%  vmax= 0.17 m/s  Co=0.0029
+part   18  t= 0.180s  tilt=  1.9deg  water in domain=100.00%  in tank=100.00%  vmax= 0.19 m/s  Co=0.0032
+part   19  t= 0.190s  tilt=  2.2deg  water in domain=100.00%  in tank=100.00%  vmax= 0.20 m/s  Co=0.0035
+part   20  t= 0.200s  tilt=  2.6deg  water in domain=100.00%  in tank=100.00%  vmax= 0.20 m/s  Co=0.0035
+part   21  t= 0.210s  tilt=  2.9deg  water in domain=100.00%  in tank=100.00%  vmax= 0.22 m/s  Co=0.0038
+part   22  t= 0.220s  tilt=  3.3deg  water in domain=100.00%  in tank=100.00%  vmax= 0.24 m/s  Co=0.0041
+part   23  t= 0.230s  tilt=  3.7deg  water in domain=100.00%  in tank=100.00%  vmax= 0.27 m/s  Co=0.0045
+part   24  t= 0.240s  tilt=  4.1deg  water in domain=100.00%  in tank=100.00%  vmax= 0.29 m/s  Co=0.0049
+part   25  t= 0.250s  tilt=  4.5deg  water in domain=100.00%  in tank=100.00%  vmax= 0.29 m/s  Co=0.0050
+part   26  t= 0.260s  tilt=  5.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.31 m/s  Co=0.0052
+part   27  t= 0.270s  tilt=  5.4deg  water in domain=100.00%  in tank=100.00%  vmax= 0.31 m/s  Co=0.0053
+part   28  t= 0.280s  tilt=  5.9deg  water in domain=100.00%  in tank=100.00%  vmax= 0.33 m/s  Co=0.0055
+part   29  t= 0.290s  tilt=  6.4deg  water in domain=100.00%  in tank=100.00%  vmax= 0.35 m/s  Co=0.0058
+part   30  t= 0.300s  tilt=  7.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.34 m/s  Co=0.0058
+part   31  t= 0.310s  tilt=  7.5deg  water in domain=100.00%  in tank=100.00%  vmax= 0.36 m/s  Co=0.0061
+part   32  t= 0.320s  tilt=  8.1deg  water in domain=100.00%  in tank=100.00%  vmax= 0.38 m/s  Co=0.0064
+part   33  t= 0.330s  tilt=  8.6deg  water in domain=100.00%  in tank=100.00%  vmax= 0.40 m/s  Co=0.0067
+part   34  t= 0.340s  tilt=  9.2deg  water in domain=100.00%  in tank=100.00%  vmax= 0.41 m/s  Co=0.0069
+part   35  t= 0.350s  tilt=  9.8deg  water in domain=100.00%  in tank=100.00%  vmax= 0.40 m/s  Co=0.0067
+part   36  t= 0.360s  tilt= 10.5deg  water in domain=100.00%  in tank=100.00%  vmax= 0.41 m/s  Co=0.0069
+part   37  t= 0.370s  tilt= 11.1deg  water in domain=100.00%  in tank=100.00%  vmax= 0.44 m/s  Co=0.0073
+part   38  t= 0.380s  tilt= 11.8deg  water in domain=100.00%  in tank=100.00%  vmax= 0.45 m/s  Co=0.0075
+part   39  t= 0.390s  tilt= 12.4deg  water in domain=100.00%  in tank=100.00%  vmax= 0.46 m/s  Co=0.0077
+part   40  t= 0.400s  tilt= 13.1deg  water in domain=100.00%  in tank=100.00%  vmax= 0.47 m/s  Co=0.0078
+part   41  t= 0.410s  tilt= 13.8deg  water in domain=100.00%  in tank=100.00%  vmax= 0.48 m/s  Co=0.0080
+part   42  t= 0.420s  tilt= 14.5deg  water in domain=100.00%  in tank=100.00%  vmax= 0.49 m/s  Co=0.0082
+part   43  t= 0.430s  tilt= 15.3deg  water in domain=100.00%  in tank=100.00%  vmax= 0.49 m/s  Co=0.0082
+part   44  t= 0.440s  tilt= 16.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.50 m/s  Co=0.0082
+part   45  t= 0.450s  tilt= 16.7deg  water in domain=100.00%  in tank=100.00%  vmax= 0.51 m/s  Co=0.0084
+part   46  t= 0.460s  tilt= 17.5deg  water in domain=100.00%  in tank=100.00%  vmax= 0.53 m/s  Co=0.0087
+part   47  t= 0.470s  tilt= 18.3deg  water in domain=100.00%  in tank=100.00%  vmax= 0.53 m/s  Co=0.0087
+part   48  t= 0.480s  tilt= 19.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.54 m/s  Co=0.0089
+part   49  t= 0.490s  tilt= 19.8deg  water in domain=100.00%  in tank=100.00%  vmax= 0.54 m/s  Co=0.0089
+part   50  t= 0.500s  tilt= 20.6deg  water in domain=100.00%  in tank=100.00%  vmax= 0.55 m/s  Co=0.0091
+part   51  t= 0.510s  tilt= 21.4deg  water in domain=100.00%  in tank=100.00%  vmax= 0.55 m/s  Co=0.0090
+part   52  t= 0.520s  tilt= 22.2deg  water in domain=100.00%  in tank=100.00%  vmax= 0.55 m/s  Co=0.0090
+part   53  t= 0.530s  tilt= 23.0deg  water in domain=100.00%  in tank=100.00%  vmax= 0.55 m/s  Co=0.0091
+part   54  t= 0.540s  tilt= 23.9deg  water in domain=100.00%  in tank=100.00%  vmax= 0.56 m/s  Co=0.0092
+part   55  t= 0.550s  tilt= 24.7deg  water in domain=100.00%  in tank=100.00%  vmax= 0.56 m/s  Co=0.0092
+part   56  t= 0.560s  tilt= 25.5deg  water in domain=100.00%  in tank=100.00%  vmax= 0.57 m/s  Co=0.0093
+part   57  t= 0.570s  tilt= 26.4deg  water in domain=100.00%  in tank=100.00%  vmax= 0.57 m/s  Co=0.0093
+part   58  t= 0.580s  tilt= 27.2deg  water in domain=100.00%  in tank= 99.99%  vmax= 0.58 m/s  Co=0.0095
+part   59  t= 0.590s  tilt= 28.0deg  water in domain=100.00%  in tank= 99.92%  vmax= 0.57 m/s  Co=0.0094
+part   60  t= 0.600s  tilt= 28.9deg  water in domain=100.00%  in tank= 99.86%  vmax= 0.57 m/s  Co=0.0093
+part   61  t= 0.610s  tilt= 29.7deg  water in domain=100.00%  in tank= 99.77%  vmax= 0.58 m/s  Co=0.0095
+part   62  t= 0.620s  tilt= 30.6deg  water in domain=100.00%  in tank= 99.68%  vmax= 0.57 m/s  Co=0.0093
+part   63  t= 0.630s  tilt= 31.4deg  water in domain=100.00%  in tank= 99.57%  vmax= 0.58 m/s  Co=0.0095
+part   64  t= 0.640s  tilt= 32.3deg  water in domain=100.00%  in tank= 99.43%  vmax= 0.59 m/s  Co=0.0096
+part   65  t= 0.650s  tilt= 33.1deg  water in domain=100.00%  in tank= 99.26%  vmax= 0.58 m/s  Co=0.0094
+part   66  t= 0.660s  tilt= 34.0deg  water in domain=100.00%  in tank= 99.10%  vmax= 0.57 m/s  Co=0.0094
+part   67  t= 0.670s  tilt= 34.8deg  water in domain=100.00%  in tank= 98.91%  vmax= 0.59 m/s  Co=0.0096
+part   68  t= 0.680s  tilt= 35.6deg  water in domain=100.00%  in tank= 98.68%  vmax= 0.60 m/s  Co=0.0098
+part   69  t= 0.690s  tilt= 36.5deg  water in domain=100.00%  in tank= 98.42%  vmax= 0.68 m/s  Co=0.0112
+part   70  t= 0.700s  tilt= 37.3deg  water in domain=100.00%  in tank= 98.16%  vmax= 0.70 m/s  Co=0.0114
+part   71  t= 0.710s  tilt= 38.1deg  water in domain=100.00%  in tank= 97.84%  vmax= 0.80 m/s  Co=0.0128
+part   72  t= 0.720s  tilt= 39.0deg  water in domain=100.00%  in tank= 97.54%  vmax= 0.85 m/s  Co=0.0135
+part   73  t= 0.730s  tilt= 39.8deg  water in domain=100.00%  in tank= 97.19%  vmax= 0.93 m/s  Co=0.0148
+part   74  t= 0.740s  tilt= 40.6deg  water in domain=100.00%  in tank= 96.79%  vmax= 1.00 m/s  Co=0.0161
+part   75  t= 0.750s  tilt= 41.4deg  water in domain=100.00%  in tank= 96.39%  vmax= 1.08 m/s  Co=0.0173
+part   76  t= 0.760s  tilt= 42.2deg  water in domain=100.00%  in tank= 95.93%  vmax= 1.15 m/s  Co=0.0182
+part   77  t= 0.770s  tilt= 43.0deg  water in domain=100.00%  in tank= 95.44%  vmax= 1.31 m/s  Co=0.0208
+part   78  t= 0.780s  tilt= 43.7deg  water in domain=100.00%  in tank= 94.95%  vmax= 1.39 m/s  Co=0.0218
+part   79  t= 0.790s  tilt= 44.5deg  water in domain=100.00%  in tank= 94.41%  vmax= 1.48 m/s  Co=0.0233
+part   80  t= 0.800s  tilt= 45.3deg  water in domain=100.00%  in tank= 93.83%  vmax= 1.52 m/s  Co=0.0241
+part   81  t= 0.810s  tilt= 46.0deg  water in domain=100.00%  in tank= 93.23%  vmax= 1.58 m/s  Co=0.0250
+part   82  t= 0.820s  tilt= 46.7deg  water in domain=100.00%  in tank= 92.58%  vmax= 1.67 m/s  Co=0.0260
+part   83  t= 0.830s  tilt= 47.5deg  water in domain=100.00%  in tank= 91.90%  vmax= 1.76 m/s  Co=0.0276
+part   84  t= 0.840s  tilt= 48.2deg  water in domain=100.00%  in tank= 91.17%  vmax= 1.90 m/s  Co=0.0292
+part   85  t= 0.850s  tilt= 48.9deg  water in domain=100.00%  in tank= 90.44%  vmax= 1.98 m/s  Co=0.0305
+part   86  t= 0.860s  tilt= 49.6deg  water in domain=100.00%  in tank= 89.67%  vmax= 2.13 m/s  Co=0.0328
+part   87  t= 0.870s  tilt= 50.2deg  water in domain=100.00%  in tank= 88.86%  vmax= 2.19 m/s  Co=0.0339
+part   88  t= 0.880s  tilt= 50.9deg  water in domain=100.00%  in tank= 88.03%  vmax= 2.28 m/s  Co=0.0350
+part   89  t= 0.890s  tilt= 51.5deg  water in domain=100.00%  in tank= 87.16%  vmax= 2.40 m/s  Co=0.0365
+part   90  t= 0.900s  tilt= 52.2deg  water in domain=100.00%  in tank= 86.26%  vmax= 2.48 m/s  Co=0.0363
+part   91  t= 0.910s  tilt= 52.8deg  water in domain= 99.85%  in tank= 85.33%  vmax= 2.52 m/s  Co=0.0364
+part   92  t= 0.920s  tilt= 53.4deg  water in domain= 99.57%  in tank= 84.39%  vmax= 2.57 m/s  Co=0.0360
+part   93  t= 0.930s  tilt= 53.9deg  water in domain= 99.38%  in tank= 83.43%  vmax= 2.68 m/s  Co=0.0362
+part   94  t= 0.940s  tilt= 54.5deg  water in domain= 99.12%  in tank= 82.45%  vmax= 2.67 m/s  Co=0.0350
+part   95  t= 0.950s  tilt= 55.0deg  water in domain= 98.82%  in tank= 81.44%  vmax= 2.55 m/s  Co=0.0318
+part   96  t= 0.960s  tilt= 55.6deg  water in domain= 98.55%  in tank= 80.40%  vmax= 2.51 m/s  Co=0.0303
+part   97  t= 0.970s  tilt= 56.1deg  water in domain= 98.25%  in tank= 79.35%  vmax= 2.46 m/s  Co=0.0292
+part   98  t= 0.980s  tilt= 56.6deg  water in domain= 97.88%  in tank= 78.30%  vmax= 2.56 m/s  Co=0.0290
+part   99  t= 0.990s  tilt= 57.0deg  water in domain= 97.51%  in tank= 77.23%  vmax= 2.57 m/s  Co=0.0286
+part  100  t= 1.000s  tilt= 57.5deg  water in domain= 97.05%  in tank= 76.12%  vmax= 2.55 m/s  Co=0.0280
+part  101  t= 1.010s  tilt= 57.9deg  water in domain= 96.57%  in tank= 75.02%  vmax= 2.58 m/s  Co=0.0277
+part  102  t= 1.020s  tilt= 58.3deg  water in domain= 96.05%  in tank= 73.90%  vmax= 2.52 m/s  Co=0.0270
+part  103  t= 1.030s  tilt= 58.7deg  water in domain= 95.49%  in tank= 72.77%  vmax= 2.51 m/s  Co=0.0270
+part  104  t= 1.040s  tilt= 59.1deg  water in domain= 94.84%  in tank= 71.64%  vmax= 2.51 m/s  Co=0.0265
+part  105  t= 1.050s  tilt= 59.4deg  water in domain= 94.13%  in tank= 70.50%  vmax= 2.53 m/s  Co=0.0269
+part  106  t= 1.060s  tilt= 59.8deg  water in domain= 93.38%  in tank= 69.34%  vmax= 2.53 m/s  Co=0.0263
+part  107  t= 1.070s  tilt= 60.1deg  water in domain= 92.61%  in tank= 68.20%  vmax= 2.51 m/s  Co=0.0260
+part  108  t= 1.080s  tilt= 60.3deg  water in domain= 91.78%  in tank= 67.05%  vmax= 2.51 m/s  Co=0.0259
+part  109  t= 1.090s  tilt= 60.6deg  water in domain= 90.94%  in tank= 65.91%  vmax= 2.53 m/s  Co=0.0263
+part  110  t= 1.100s  tilt= 60.9deg  water in domain= 90.05%  in tank= 64.78%  vmax= 2.49 m/s  Co=0.0259
+part  111  t= 1.110s  tilt= 61.1deg  water in domain= 89.12%  in tank= 63.64%  vmax= 2.52 m/s  Co=0.0261
+part  112  t= 1.120s  tilt= 61.3deg  water in domain= 88.18%  in tank= 62.53%  vmax= 2.49 m/s  Co=0.0260
+part  113  t= 1.130s  tilt= 61.4deg  water in domain= 87.19%  in tank= 61.42%  vmax= 2.58 m/s  Co=0.0265
+part  114  t= 1.140s  tilt= 61.6deg  water in domain= 86.18%  in tank= 60.33%  vmax= 2.50 m/s  Co=0.0259
+part  115  t= 1.150s  tilt= 61.7deg  water in domain= 85.16%  in tank= 59.24%  vmax= 2.50 m/s  Co=0.0257
+part  116  t= 1.160s  tilt= 61.8deg  water in domain= 84.07%  in tank= 58.20%  vmax= 2.52 m/s  Co=0.0259
+part  117  t= 1.170s  tilt= 61.9deg  water in domain= 82.99%  in tank= 57.17%  vmax= 2.56 m/s  Co=0.0262
+part  118  t= 1.180s  tilt= 61.9deg  water in domain= 81.86%  in tank= 56.14%  vmax= 2.65 m/s  Co=0.0268
+part  119  t= 1.190s  tilt= 62.0deg  water in domain= 80.75%  in tank= 55.15%  vmax= 2.56 m/s  Co=0.0261
+part  120  t= 1.200s  tilt= 62.0deg  water in domain= 79.60%  in tank= 54.20%  vmax= 2.58 m/s  Co=0.0263
+part  121  t= 1.210s  tilt= 62.0deg  water in domain= 78.41%  in tank= 53.28%  vmax= 2.54 m/s  Co=0.0258
+part  122  t= 1.220s  tilt= 62.0deg  water in domain= 77.23%  in tank= 52.39%  vmax= 2.53 m/s  Co=0.0254
+part  123  t= 1.230s  tilt= 62.0deg  water in domain= 75.99%  in tank= 51.53%  vmax= 2.55 m/s  Co=0.0261
+part  124  t= 1.240s  tilt= 62.0deg  water in domain= 74.78%  in tank= 50.71%  vmax= 2.52 m/s  Co=0.0255
+part  125  t= 1.250s  tilt= 62.0deg  water in domain= 73.62%  in tank= 49.92%  vmax= 2.51 m/s  Co=0.0256
+part  126  t= 1.260s  tilt= 62.0deg  water in domain= 72.38%  in tank= 49.17%  vmax= 2.54 m/s  Co=0.0262
+part  127  t= 1.270s  tilt= 62.0deg  water in domain= 71.19%  in tank= 48.47%  vmax= 2.60 m/s  Co=0.0272
+part  128  t= 1.280s  tilt= 62.0deg  water in domain= 69.97%  in tank= 47.80%  vmax= 2.55 m/s  Co=0.0265
+part  129  t= 1.290s  tilt= 62.0deg  water in domain= 68.80%  in tank= 47.16%  vmax= 2.51 m/s  Co=0.0263
+part  130  t= 1.300s  tilt= 62.0deg  water in domain= 67.61%  in tank= 46.57%  vmax= 2.53 m/s  Co=0.0263
+part  131  t= 1.310s  tilt= 62.0deg  water in domain= 66.41%  in tank= 46.01%  vmax= 2.54 m/s  Co=0.0269
+part  132  t= 1.320s  tilt= 62.0deg  water in domain= 65.27%  in tank= 45.48%  vmax= 2.51 m/s  Co=0.0267
+part  133  t= 1.330s  tilt= 62.0deg  water in domain= 64.07%  in tank= 44.99%  vmax= 2.51 m/s  Co=0.0274
+part  134  t= 1.340s  tilt= 62.0deg  water in domain= 62.93%  in tank= 44.53%  vmax= 2.52 m/s  Co=0.0274
+part  135  t= 1.350s  tilt= 62.0deg  water in domain= 61.80%  in tank= 44.09%  vmax= 2.48 m/s  Co=0.0268
+part  136  t= 1.360s  tilt= 62.0deg  water in domain= 60.69%  in tank= 43.69%  vmax= 2.52 m/s  Co=0.0274
+part  137  t= 1.370s  tilt= 62.0deg  water in domain= 59.63%  in tank= 43.31%  vmax= 2.50 m/s  Co=0.0274
+part  138  t= 1.380s  tilt= 62.0deg  water in domain= 58.58%  in tank= 42.95%  vmax= 2.62 m/s  Co=0.0286
+part  139  t= 1.390s  tilt= 62.0deg  water in domain= 57.49%  in tank= 42.62%  vmax= 2.70 m/s  Co=0.0298
+part  140  t= 1.400s  tilt= 62.0deg  water in domain= 56.48%  in tank= 42.30%  vmax= 2.54 m/s  Co=0.0280
+part  141  t= 1.410s  tilt= 62.0deg  water in domain= 55.47%  in tank= 42.01%  vmax= 2.60 m/s  Co=0.0283
+part  142  t= 1.420s  tilt= 62.0deg  water in domain= 54.54%  in tank= 41.72%  vmax= 2.52 m/s  Co=0.0278
+part  143  t= 1.430s  tilt= 62.0deg  water in domain= 53.62%  in tank= 41.45%  vmax= 2.54 m/s  Co=0.0276
+part  144  t= 1.440s  tilt= 62.0deg  water in domain= 52.74%  in tank= 41.20%  vmax= 2.63 m/s  Co=0.0291
+part  145  t= 1.450s  tilt= 62.0deg  water in domain= 51.89%  in tank= 40.95%  vmax= 2.61 m/s  Co=0.0285
+part  146  t= 1.460s  tilt= 62.0deg  water in domain= 51.05%  in tank= 40.71%  vmax= 2.54 m/s  Co=0.0276
+part  147  t= 1.470s  tilt= 62.0deg  water in domain= 50.25%  in tank= 40.49%  vmax= 2.59 m/s  Co=0.0276
+part  148  t= 1.480s  tilt= 62.0deg  water in domain= 49.50%  in tank= 40.27%  vmax= 2.58 m/s  Co=0.0276
+part  149  t= 1.490s  tilt= 62.0deg  water in domain= 48.77%  in tank= 40.05%  vmax= 2.53 m/s  Co=0.0269
+part  150  t= 1.500s  tilt= 62.0deg  water in domain= 48.13%  in tank= 39.84%  vmax= 2.56 m/s  Co=0.0269
+part  151  t= 1.510s  tilt= 62.0deg  water in domain= 47.47%  in tank= 39.63%  vmax= 2.53 m/s  Co=0.0270
+part  152  t= 1.520s  tilt= 62.0deg  water in domain= 46.86%  in tank= 39.43%  vmax= 2.60 m/s  Co=0.0277
+part  153  t= 1.530s  tilt= 62.0deg  water in domain= 46.31%  in tank= 39.22%  vmax= 2.55 m/s  Co=0.0268
+part  154  t= 1.540s  tilt= 62.0deg  water in domain= 45.77%  in tank= 39.01%  vmax= 2.55 m/s  Co=0.0268
+part  155  t= 1.550s  tilt= 62.0deg  water in domain= 45.29%  in tank= 38.80%  vmax= 2.52 m/s  Co=0.0262
+part  156  t= 1.560s  tilt= 62.0deg  water in domain= 44.81%  in tank= 38.60%  vmax= 2.63 m/s  Co=0.0275
+part  157  t= 1.570s  tilt= 62.0deg  water in domain= 44.40%  in tank= 38.38%  vmax= 2.53 m/s  Co=0.0265
+part  158  t= 1.580s  tilt= 62.0deg  water in domain= 43.98%  in tank= 38.17%  vmax= 2.56 m/s  Co=0.0265
+part  159  t= 1.590s  tilt= 62.0deg  water in domain= 43.60%  in tank= 37.95%  vmax= 2.62 m/s  Co=0.0272
+part  160  t= 1.600s  tilt= 62.0deg  water in domain= 43.23%  in tank= 37.74%  vmax= 2.65 m/s  Co=0.0273
+part  161  t= 1.610s  tilt= 62.0deg  water in domain= 42.90%  in tank= 37.51%  vmax= 2.69 m/s  Co=0.0279
+part  162  t= 1.620s  tilt= 62.0deg  water in domain= 42.59%  in tank= 37.29%  vmax= 2.53 m/s  Co=0.0264
+part  163  t= 1.630s  tilt= 62.0deg  water in domain= 42.29%  in tank= 37.07%  vmax= 2.57 m/s  Co=0.0264
+part  164  t= 1.640s  tilt= 62.0deg  water in domain= 42.02%  in tank= 36.85%  vmax= 2.52 m/s  Co=0.0257
+part  165  t= 1.650s  tilt= 62.0deg  water in domain= 41.77%  in tank= 36.63%  vmax= 2.55 m/s  Co=0.0258
+part  166  t= 1.660s  tilt= 62.0deg  water in domain= 41.49%  in tank= 36.42%  vmax= 2.57 m/s  Co=0.0270
+part  167  t= 1.670s  tilt= 62.0deg  water in domain= 41.24%  in tank= 36.21%  vmax= 2.64 m/s  Co=0.0275
+part  168  t= 1.680s  tilt= 62.0deg  water in domain= 41.00%  in tank= 36.01%  vmax= 2.62 m/s  Co=0.0274
+part  169  t= 1.690s  tilt= 62.0deg  water in domain= 40.79%  in tank= 35.82%  vmax= 2.60 m/s  Co=0.0275
+part  170  t= 1.700s  tilt= 62.0deg  water in domain= 40.56%  in tank= 35.64%  vmax= 2.55 m/s  Co=0.0272
+part  171  t= 1.710s  tilt= 62.0deg  water in domain= 40.33%  in tank= 35.47%  vmax= 2.52 m/s  Co=0.0263
+part  172  t= 1.720s  tilt= 62.0deg  water in domain= 40.12%  in tank= 35.30%  vmax= 2.57 m/s  Co=0.0270
+part  173  t= 1.730s  tilt= 62.0deg  water in domain= 39.92%  in tank= 35.14%  vmax= 2.53 m/s  Co=0.0267
+part  174  t= 1.740s  tilt= 62.0deg  water in domain= 39.71%  in tank= 34.99%  vmax= 2.50 m/s  Co=0.0265
+part  175  t= 1.750s  tilt= 62.0deg  water in domain= 39.50%  in tank= 34.84%  vmax= 2.58 m/s  Co=0.0274
+part  176  t= 1.760s  tilt= 62.0deg  water in domain= 39.28%  in tank= 34.70%  vmax= 2.58 m/s  Co=0.0274
+part  177  t= 1.770s  tilt= 62.0deg  water in domain= 39.08%  in tank= 34.56%  vmax= 2.53 m/s  Co=0.0271
+part  178  t= 1.780s  tilt= 62.0deg  water in domain= 38.87%  in tank= 34.43%  vmax= 2.61 m/s  Co=0.0276
+part  179  t= 1.790s  tilt= 62.0deg  water in domain= 38.66%  in tank= 34.30%  vmax= 2.50 m/s  Co=0.0265
+part  180  t= 1.800s  tilt= 62.0deg  water in domain= 38.45%  in tank= 34.18%  vmax= 2.54 m/s  Co=0.0271
+part  181  t= 1.810s  tilt= 62.0deg  water in domain= 38.24%  in tank= 34.05%  vmax= 2.57 m/s  Co=0.0274
+part  182  t= 1.820s  tilt= 62.0deg  water in domain= 38.03%  in tank= 33.94%  vmax= 2.56 m/s  Co=0.0273
+part  183  t= 1.830s  tilt= 62.0deg  water in domain= 37.80%  in tank= 33.81%  vmax= 2.49 m/s  Co=0.0266
+part  184  t= 1.840s  tilt= 62.0deg  water in domain= 37.57%  in tank= 33.70%  vmax= 2.52 m/s  Co=0.0271
+part  185  t= 1.850s  tilt= 62.0deg  water in domain= 37.34%  in tank= 33.59%  vmax= 2.55 m/s  Co=0.0275
+part  186  t= 1.860s  tilt= 62.0deg  water in domain= 37.12%  in tank= 33.48%  vmax= 2.61 m/s  Co=0.0280
+part  187  t= 1.870s  tilt= 62.0deg  water in domain= 36.90%  in tank= 33.37%  vmax= 2.58 m/s  Co=0.0279
+part  188  t= 1.880s  tilt= 62.0deg  water in domain= 36.68%  in tank= 33.26%  vmax= 2.59 m/s  Co=0.0277
+part  189  t= 1.890s  tilt= 62.0deg  water in domain= 36.48%  in tank= 33.16%  vmax= 2.71 m/s  Co=0.0288
+part  190  t= 1.900s  tilt= 62.0deg  water in domain= 36.30%  in tank= 33.06%  vmax= 2.52 m/s  Co=0.0270
+part  191  t= 1.910s  tilt= 62.0deg  water in domain= 36.10%  in tank= 32.96%  vmax= 2.58 m/s  Co=0.0271
+part  192  t= 1.920s  tilt= 62.0deg  water in domain= 35.88%  in tank= 32.86%  vmax= 2.64 m/s  Co=0.0279
+part  193  t= 1.930s  tilt= 62.0deg  water in domain= 35.71%  in tank= 32.77%  vmax= 2.62 m/s  Co=0.0276
+part  194  t= 1.940s  tilt= 62.0deg  water in domain= 35.51%  in tank= 32.67%  vmax= 2.68 m/s  Co=0.0282
+part  195  t= 1.950s  tilt= 62.0deg  water in domain= 35.33%  in tank= 32.59%  vmax= 2.67 m/s  Co=0.0279
+part  196  t= 1.960s  tilt= 62.0deg  water in domain= 35.20%  in tank= 32.49%  vmax= 2.64 m/s  Co=0.0281
+part  197  t= 1.970s  tilt= 62.0deg  water in domain= 35.07%  in tank= 32.40%  vmax= 2.63 m/s  Co=0.0282
+part  198  t= 1.980s  tilt= 62.0deg  water in domain= 34.92%  in tank= 32.32%  vmax= 2.59 m/s  Co=0.0275
+part  199  t= 1.990s  tilt= 62.0deg  water in domain= 34.79%  in tank= 32.23%  vmax= 2.63 m/s  Co=0.0272
+part  200  t= 2.000s  tilt= 62.0deg  water in domain= 34.65%  in tank= 32.13%  vmax= 2.64 m/s  Co=0.0279
+Wrote 201 parts to D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour\out\paraview and metrics to D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\results\metrics.csv
+[run] Rendering MP4 / GIF / storyboard / metrics chart...
+> python.exe D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\scripts\render_simulation.py --case-dir D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour --results-dir D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\results
+Rendered 51 frames + MP4/GIF/storyboard/metrics into D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\results
+[run] Complete. ParaView: open D:\AIS-sim\FuelCell-simulation-AIS\AIS-openfoam\dualsphysics-liquid-baseline\cases\fishtank_pour\out\paraview\fluid.pvd, water_surface.pvd and tank.pvd

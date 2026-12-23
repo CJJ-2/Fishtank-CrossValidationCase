@@ -1,0 +1,39 @@
+{
+  "of_initial_volume_L": 6.857143,
+  "ds_initial_volume_L": 6.72,
+  "of_final_pct": 33.004386812408605,
+  "ds_final_pct": 34.648903,
+  "of_poured_pct": 66.9956131875914,
+  "ds_poured_pct": 65.35109700000001,
+  "of_t_first_spill_s": 0.93,
+  "ds_t_first_spill_s": 0.9450000000000001,
+  "of_t_half_poured_s": 1.465,
+  "ds_t_half_poured_s": 1.474,
+  "of_t_quarter_left_s": NaN,
+  "ds_t_quarter_left_s": NaN,
+  "of_vmax_peak_m_s": 2.883723020553589,
+  "of_vmax_peak_t_s": 1.8,
+  "ds_vmax_peak_m_s": 2.7111149,
+  "ds_vmax_peak_t_s": 1.8900219,
+  "of_steps": 1918,
+  "ds_steps": 64391,
+  "of_dt_mean_ms": 1.042752787278415,
+  "ds_dt_mean_ms": 0.03272883362,
+  "ds_total_particles": 430080,
+  "frames": 50,
+  "still_instants_s": [
+    0.0,
+    0.6,
+    0.92,
+    1.2,
+    2.0
+  ],
+  "of_wall_s": 1807.0,
+  "gpu": {
+    "util_avg_pct": 83.5,
+    "util_peak_pct": 92.0,
+    "vram_peak_mib": 1980.0,
+    "power_peak_w": 181.33,
+    "samples": 860
+  }
+}

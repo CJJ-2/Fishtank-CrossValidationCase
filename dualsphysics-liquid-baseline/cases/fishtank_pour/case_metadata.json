@@ -1,0 +1,109 @@
+{
+  "case_name": "fishtank_pour",
+  "solver": "DualSPHysics v5.4 (mDBC no-slip, laminar, DDT Fourtakas)",
+  "resolution": "baseline",
+  "dp": 0.0025,
+  "hdp": 2.0,
+  "h": 0.005,
+  "wall_layers": 4,
+  "coefsound": 20.0,
+  "fluid_particles_est": 430080,
+  "bound_particles_est": 159744,
+  "total_particles_est": 589824,
+  "liquid": "water",
+  "rho": 998.0,
+  "nu": 1e-06,
+  "sigma": 0.072,
+  "sigma_note": "Surface tension and the air phase are not modelled (single-phase SPH).",
+  "tank_dims": {
+    "L": 0.3,
+    "H": 0.2,
+    "W": 0.16,
+    "wall_thickness": 0.01
+  },
+  "domain_bounds": {
+    "x": [
+      -0.06,
+      0.5700000000000001
+    ],
+    "y": [
+      -0.24,
+      0.30000000000000004
+    ],
+    "z": [
+      -0.05,
+      0.22000000000000003
+    ]
+  },
+  "domain_note": "OpenFOAM mesh box in the tank frame (rotates with the tank). 'Water remaining in domain' counts particles inside it.",
+  "dsph_domain": {
+    "posmin": [
+      -0.2716810464528799,
+      -0.3186387021600938,
+      -0.05
+    ],
+    "posmax": [
+      0.5932400469589164,
+      0.5742230276720974,
+      0.22000000000000003
+    ]
+  },
+  "dsph_frame": "Solver runs z-up: X = x, Y = -z, Z = y. Outputs are rotated back to OpenFOAM coordinates.",
+  "wall_boxes": [
+    [
+      -0.01,
+      0.31,
+      -0.01,
+      0.0,
+      -0.01,
+      0.17
+    ],
+    [
+      -0.01,
+      0.0,
+      0.0,
+      0.2,
+      -0.01,
+      0.17
+    ],
+    [
+      0.3,
+      0.31,
+      0.0,
+      0.2,
+      -0.01,
+      0.17
+    ],
+    [
+      0.0,
+      0.3,
+      0.0,
+      0.2,
+      -0.01,
+      0.0
+    ],
+    [
+      0.0,
+      0.3,
+      0.0,
+      0.2,
+      0.16,
+      0.17
+    ]
+  ],
+  "fill_fraction": 0.7,
+  "fill_height": 0.13999999999999999,
+  "initial_water_volume_m3": 0.006719999999999999,
+  "pivot": [
+    0.305,
+    0.2,
+    0.08
+  ],
+  "tilt_start": 0.05,
+  "tilt_duration": 1.15,
+  "tilt_angle_deg": 62.0,
+  "tilt_table_end": 2.5,
+  "end_time": 2.0,
+  "part_interval": 0.01,
+  "write_interval": 0.04
+}
